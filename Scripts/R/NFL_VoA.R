@@ -26,6 +26,7 @@ tracking_chart_dir <- here("Data", paste0("VoA", season), "TrackingChartCSVs")
 PY_data_dir <- here("Data", paste0("VoA", season), "PYData")
 VoP_data_dir <- here("Data", paste0("VoA", season), "VoP")
 Accuracy_data_dir <- here("Data", paste0("VoA", season), "AccuracyMetrics")
+Bets_dir <- here("Data", "Bets")
 preseason_text <- "Preseason"
 VoAString <- "VoA.parquet"
 week_text <- "Week"
@@ -125,10 +126,20 @@ file_pathway <- paste(
   sep = ""
 )
 ### creating directories that don't exist
-# fmt: skip
-for (i in c(data_dir, output_dir, tracking_chart_dir, PY_data_dir, VoP_data_dir, Accuracy_data_dir, VoP_output_dir)) {
-  if (dir.exists(i) == FALSE) {
-    dir.create(i, recursive = TRUE)
+if (as.integer(nfl_week) == 0) {
+  for (i in c(
+    data_dir,
+    output_dir,
+    tracking_chart_dir,
+    PY_data_dir,
+    VoP_data_dir,
+    Accuracy_data_dir,
+    VoP_output_dir,
+    Bets_dir
+  )) {
+    if (dir.exists(i) == FALSE) {
+      dir.create(i, recursive = TRUE)
+    }
   }
 }
 

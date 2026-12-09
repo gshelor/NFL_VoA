@@ -4,7 +4,7 @@ start_time <- Sys.time()
 ### loading packages
 library(pacman)
 # fmt: skip
-p_load(tidyverse, gt, nflverse, here, gtExtras, RColorBrewer, webshot2, cmdstanr, betareg, arrow, tidybayes, posterior)
+p_load(tidyverse, gt, nflverse, here, gtExtras, RColorBrewer, webshot2, cmdstanr, betareg, arrow, tidybayes, posterior, data.table, dtplyr)
 ### Inputting season
 season <- readline(prompt = "What season is it? ")
 ### Inputting upcoming week number
@@ -604,6 +604,27 @@ upcoming_games_df <- upcoming_games_df |>
     betareg_win_prob,
     win_prob
   )
+
+### writing out smaller file to test out bet success based on VoP
+NFLBets_df <- upcoming_games_df |>
+  select(
+    game_id,
+    week,
+    gameday,
+    weekday,
+    gametime,
+    away_team,
+    away_VoA_Rating,
+    home_team,
+    home_VoA_Rating,
+    location,
+    spread_line,
+    stadium,
+    proj_margin_abs,
+    proj_winner,
+    win_prob
+  )
+fwrite(NFLBets_df, here("Data", "Bets", "NFLBets.csv"))
 
 upcoming_games_gt <- upcoming_games_df |>
   gt() |> # use 'gt' to make an awesome table...
