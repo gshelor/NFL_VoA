@@ -3,7 +3,7 @@
 ##### loading packages, reading in data #####
 library(pacman)
 # fmt: skip
-p_load(tidyverse, gt, nflverse, here, gtExtras, ModelMetrics, ggpubr, webshot2, RColorBrewer, Metrics, arrow)
+p_load(tidyverse, gt, nflverse, here, gtExtras, ModelMetrics, ggpubr, webshot2, RColorBrewer, Metrics, arro, data.table, dtplyr)
 
 ### identifying season and week of season
 season <- readline("What season is it? ")
@@ -247,8 +247,8 @@ if (as.numeric(nfl_week) >= 6) {
       games = nrow(CompletedGames),
       VoA_mae = mean(VoA_ae),
       vegas_mae = mean(vegas_ae),
-      VoA_mse = mean(VoA_se),
-      vegas_mse = mean(vegas_se),
+      # VoA_mse = mean(VoA_se),
+      # vegas_mse = mean(vegas_se),
       VoA_rmse = rmse(result, Proj_Margin),
       vegas_rmse = rmse(result, spread_line),
       straight_up_win_pct = mean(straight_up_win),
