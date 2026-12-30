@@ -3,7 +3,7 @@
 ##### loading packages, reading in data #####
 library(pacman)
 # fmt: skip
-p_load(tidyverse, gt, nflverse, here, gtExtras, ModelMetrics, ggpubr, webshot2, RColorBrewer, Metrics, arro, data.table, dtplyr)
+p_load(tidyverse, gt, nflverse, here, gtExtras, ModelMetrics, ggpubr, webshot2, RColorBrewer, Metrics, arrow, data.table, dtplyr)
 
 ### identifying season and week of season
 season <- readline("What season is it? ")

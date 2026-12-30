@@ -143,20 +143,20 @@ if (as.integer(nfl_week) == 0) {
   }
 }
 
-### storing PYx numbers here whether I need them or not because for some reason the filter only works with specific numbers, not "functions" like "as.numeric(season) - 1" or something
+### storing PYx numbers here whether I need them or not because for some reason the filter only works with specific numbers, not "functions" like "as.integer(season) - 1" or something
 ### kinda annoying honestly
-PY1 <- as.numeric(season) - 1
-PY2 <- as.numeric(season) - 2
-PY3 <- as.numeric(season) - 3
-PY4 <- as.numeric(season) - 4
-PY5 <- as.numeric(season) - 5
+PY1 <- as.integer(season) - 1
+PY2 <- as.integer(season) - 2
+PY3 <- as.integer(season) - 3
+PY4 <- as.integer(season) - 4
+PY5 <- as.integer(season) - 5
 
 ##### reading in data #####
 if (as.numeric(nfl_week) == 0) {
   ##### Week 0 (Preseason) Data Pull #####
   ### reading in PBP data
-  PY_PBP <- nflfastR::load_pbp(
-    (as.numeric(season) - 5):(as.numeric(season) - 1)
+  PY_PBP <- load_pbp(
+    (as.integer(season) - 5):(as.integer(season) - 1)
   ) |>
     filter(
       play_type_nfl != "GAME_START" &
@@ -429,7 +429,7 @@ if (as.numeric(nfl_week) == 0) {
     )
 
   ### reading in PBP data
-  PBP <- nflfastR::load_pbp(as.numeric(season)) |>
+  PBP <- load_pbp(as.integer(season)) |>
     filter(
       play_type_nfl != "GAME_START" &
         play_type_nfl != "TIMEOUT" &
@@ -500,7 +500,7 @@ if (as.numeric(nfl_week) == 0) {
     select(team, ends_with("PY1"))
 
   ### reading in PBP data
-  PBP <- nflfastR::load_pbp(as.numeric(season)) |>
+  PBP <- load_pbp(as.integer(season)) |>
     filter(
       play_type_nfl != "GAME_START" &
         play_type_nfl != "TIMEOUT" &
@@ -562,7 +562,7 @@ if (as.numeric(nfl_week) == 0) {
 } else {
   ##### Week 11 - End of Season Data Pull #####
   ### reading in PBP data
-  PBP <- nflfastR::load_pbp(as.numeric(season)) |>
+  PBP <- load_pbp(as.integer(season)) |>
     filter(
       play_type_nfl != "GAME_START" &
         play_type_nfl != "TIMEOUT" &
